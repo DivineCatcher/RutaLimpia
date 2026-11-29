@@ -6,4 +6,3 @@ URL del repositorio: github.com/DivineCatcher/RutaLimpia
 Variantes asignadas por el docente: R2 / I1
 Docente: Arturo Vargas 
 
-PRUEBA HOLA FELIPE yapo funciona porfa :(((())))
