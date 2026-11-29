@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="12.0" prefWidth="500.0" prefHeight="350.0"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.rutalimpia.controller.VistaController">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
+
+    <Label fx:id="lblTitulo" text="Bienvenido a RutaLimpia" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+    <TextField fx:id="txtEntrada" promptText="Escribe algo aquí..." maxWidth="260.0" />
+    <Button text="Guardar" onAction="#onGuardarClick" />
+    <Label fx:id="lblResultado" />
+
+</VBox>
