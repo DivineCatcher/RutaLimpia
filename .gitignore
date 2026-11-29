@@ -1,0 +1,25 @@
+# Compilados
+*.class
+target/
+build/
+out/
+bin/
+
+# Gradle
+.gradle/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+nbproject/
+
+# Credenciales locales
+db.properties
+
+# Varios
+*.log
+.env
