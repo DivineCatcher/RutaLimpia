@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface IOrdenLimpiezaDAO {
     void guardar(OrdenLimpieza orden) throws RutaLimpiaException;
-    void actualizar(OrdenLimpieza orden) throws RutaLimpiaException;
+    boolean actualizar(OrdenLimpieza orden) throws RutaLimpiaException;
     boolean eliminar(String codigo) throws RutaLimpiaException;
     Optional<OrdenLimpieza> buscarPorCodigo(String codigo) throws RutaLimpiaException;
     List<OrdenLimpieza> listarPorContratante(String codigoContratante) throws RutaLimpiaException;

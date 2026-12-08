@@ -32,4 +32,13 @@ public final class ConexionDB {
                 PROPS.getProperty("db.password")
         );
     }
+    public static void cerrarConexion(Connection conexion) {
+        if (conexion != null) {
+            try {
+                conexion.close();
+            } catch (SQLException e) {
+                System.err.println("No se pudo cerrar la conexión: " + e.getMessage());
+            }
+        }
+    }
 }

@@ -74,7 +74,7 @@ public class OrdenLimpiezaDAO implements IOrdenLimpiezaDAO {
     }
 
     @Override
-    public void actualizar(OrdenLimpieza orden) throws RutaLimpiaException {
+    public boolean actualizar(OrdenLimpieza orden) throws RutaLimpiaException {
         String sql = """
                 UPDATE orden_limpieza
                 SET tipo_orden = ?, descripcion = ?, cantidad_visitas = ?, estado = ?, contratante_codigo = ?,
@@ -107,7 +107,7 @@ public class OrdenLimpiezaDAO implements IOrdenLimpiezaDAO {
             }
 
             stmt.setString(10, orden.getCodigo());
-            stmt.executeUpdate();
+            return stmt.executeUpdate() > 0;
 
         } catch (SQLException e) {
             throw new RutaLimpiaException("Error al actualizar la orden " + orden.getCodigo() + ".", e);
