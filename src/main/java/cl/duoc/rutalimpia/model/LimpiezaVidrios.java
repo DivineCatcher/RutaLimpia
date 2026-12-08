@@ -5,9 +5,9 @@ public class LimpiezaVidrios extends OrdenLimpieza implements Resumible {
     private int metrosCuadrados;
     private String acceso;
 
-    public LimpiezaVidrios(String codigo, String descripcion, int cantidadVisitas,
+    public LimpiezaVidrios(String codigo, String descripcion, int cantidadVisitas, Contratante contratante,
                            int metrosCuadrados, String acceso) {
-        super(codigo, descripcion, cantidadVisitas);
+        super(codigo, descripcion, cantidadVisitas, contratante);
         this.metrosCuadrados = metrosCuadrados;
         this.acceso = acceso;
     }

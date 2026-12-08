@@ -5,9 +5,9 @@ public class LimpiezaTapices extends OrdenLimpieza implements Resumible {
     private String material;
     private String tratamiento;
 
-    public LimpiezaTapices(String codigo, String descripcion, int cantidadVisitas,
+    public LimpiezaTapices(String codigo, String descripcion, int cantidadVisitas, Contratante contratante,
                            String material, String tratamiento) {
-        super(codigo, descripcion, cantidadVisitas);
+        super(codigo, descripcion, cantidadVisitas, contratante);
         this.material = material;
         this.tratamiento = tratamiento;
     }
