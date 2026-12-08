@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class OrdenLimpiezaDAO {
+public class OrdenLimpiezaDAO implements IOrdenLimpiezaDAO {
 
     private static final String SELECT_BASE = """
             SELECT o.codigo, o.tipo_orden, o.descripcion, o.cantidad_visitas, o.estado,
@@ -28,6 +28,7 @@ public class OrdenLimpiezaDAO {
             INNER JOIN contratante c ON o.contratante_codigo = c.codigo
             """;
 
+    @Override
     public void guardar(OrdenLimpieza orden) throws RutaLimpiaException {
         String sql = """
                 INSERT INTO orden_limpieza
@@ -72,7 +73,8 @@ public class OrdenLimpiezaDAO {
         }
     }
 
-    public void actualizar(OrdenLimpieza orden) throws RutaLimpiaException {
+    @Override
+    public boolean actualizar(OrdenLimpieza orden) throws RutaLimpiaException {
         String sql = """
                 UPDATE orden_limpieza
                 SET tipo_orden = ?, descripcion = ?, cantidad_visitas = ?, estado = ?, contratante_codigo = ?,
@@ -105,13 +107,14 @@ public class OrdenLimpiezaDAO {
             }
 
             stmt.setString(10, orden.getCodigo());
-            stmt.executeUpdate();
+            return stmt.executeUpdate() > 0;
 
         } catch (SQLException e) {
             throw new RutaLimpiaException("Error al actualizar la orden " + orden.getCodigo() + ".", e);
         }
     }
 
+    @Override
     public boolean eliminar(String codigo) throws RutaLimpiaException {
         String sql = "DELETE FROM orden_limpieza WHERE codigo = ?";
 
@@ -126,6 +129,7 @@ public class OrdenLimpiezaDAO {
         }
     }
 
+    @Override
     public Optional<OrdenLimpieza> buscarPorCodigo(String codigo) throws RutaLimpiaException {
         String sql = SELECT_BASE + " WHERE o.codigo = ?";
 
@@ -146,6 +150,7 @@ public class OrdenLimpiezaDAO {
         }
     }
 
+    @Override
     public List<OrdenLimpieza> listarPorContratante(String codigoContratante) throws RutaLimpiaException {
         String sql = SELECT_BASE + " WHERE c.codigo = ? ORDER BY o.codigo ASC";
         List<OrdenLimpieza> lista = new ArrayList<>();
@@ -167,6 +172,7 @@ public class OrdenLimpiezaDAO {
         }
     }
 
+    @Override
     public List<OrdenLimpieza> listarTodas() throws RutaLimpiaException {
         String sql = SELECT_BASE + " ORDER BY o.codigo ASC";
         List<OrdenLimpieza> lista = new ArrayList<>();

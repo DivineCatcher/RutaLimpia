@@ -6,11 +6,15 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 public class Main extends Application {
+
     @Override
     public void start(Stage stage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/rutalimpia/view.fxml"));
-        stage.setTitle("RutaLimpia");
-        stage.setScene(new Scene(loader.load()));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/rutalimpia/vista-principal.fxml"));
+        Scene escena = new Scene(loader.load());
+        escena.getStylesheets().add(getClass().getResource("/cl/duoc/rutalimpia/estilos.css").toExternalForm());
+
+        stage.setTitle("RutaLimpia - Gestión de solicitudes de limpieza");
+        stage.setScene(escena);
         stage.show();
     }
 
