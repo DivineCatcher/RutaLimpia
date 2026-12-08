@@ -1,0 +1,101 @@
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f0f9f8;
+}
+
+.encabezado {
+    -fx-background-color: linear-gradient(to right, #0f766e, #14b8a6);
+    -fx-padding: 16 20 16 20;
+}
+
+.titulo {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.subtitulo {
+    -fx-text-fill: #ccfbf1;
+}
+
+.button {
+    -fx-background-color: #14b8a6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 6 16 6 16;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #0d9488;
+}
+
+.boton-secundario {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #1e293b;
+}
+
+.boton-secundario:hover {
+    -fx-background-color: #cbd5e1;
+}
+
+.boton-peligro {
+    -fx-background-color: #e11d48;
+}
+
+.boton-peligro:hover {
+    -fx-background-color: #be123c;
+}
+
+.text-field, .combo-box {
+    -fx-background-radius: 6;
+    -fx-border-color: #99f6e4;
+    -fx-border-radius: 6;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #0d9488;
+}
+
+.text-field:disabled, .combo-box:disabled {
+    -fx-opacity: 0.45;
+}
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #99f6e4;
+}
+
+.table-view .column-header {
+    -fx-background-color: #ccfbf1;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #134e4a;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #5eead4;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #042f2e;
+}
+
+.formulario {
+    -fx-background-color: #f0f9f8;
+}
+
+.etiqueta-seccion {
+    -fx-text-fill: #0f766e;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.mensaje {
+    -fx-text-fill: #0f766e;
+    -fx-font-weight: bold;
+}
