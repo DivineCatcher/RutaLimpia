@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class ContratanteDAO {
+public class ContratanteDAO implements IContratanteDAO {
 
     public void guardar(Contratante contratante) throws RutaLimpiaException {
         String sql = "INSERT INTO contratante (codigo, nombre, correo) VALUES (?, ?, ?)";
