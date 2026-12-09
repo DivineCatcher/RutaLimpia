@@ -62,7 +62,10 @@ public class OrdenLimpiezaDAO implements IOrdenLimpiezaDAO {
                 throw new RutaLimpiaException("Tipo de orden de limpieza no soportado.");
             }
 
-            stmt.executeUpdate();
+            int filasAfectadas = stmt.executeUpdate();
+            if (filasAfectadas == 0) {
+                throw new RutaLimpiaException("No se pudo guardar la orden " + orden.getCodigo() + ".");
+            }
 
         } catch (SQLIntegrityConstraintViolationException e) {
             throw new EntidadDuplicadaException(

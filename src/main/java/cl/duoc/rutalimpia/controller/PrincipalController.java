@@ -1,7 +1,5 @@
 package cl.duoc.rutalimpia.controller;
 
-import cl.duoc.rutalimpia.dao.ContratanteDAO;
-import cl.duoc.rutalimpia.dao.OrdenLimpiezaDAO;
 import cl.duoc.rutalimpia.exception.RutaLimpiaException;
 import cl.duoc.rutalimpia.model.LimpiezaVidrios;
 import cl.duoc.rutalimpia.model.OrdenLimpieza;
@@ -48,8 +46,6 @@ public class PrincipalController {
 
     @FXML
     private void initialize() {
-        repository = new OrdenRepository(new OrdenLimpiezaDAO(), new ContratanteDAO());
-
         colCodigo.setCellValueFactory(celda -> new SimpleStringProperty(celda.getValue().getCodigo()));
         colTipo.setCellValueFactory(celda -> new SimpleStringProperty(
                 celda.getValue() instanceof LimpiezaVidrios ? "Vidrios" : "Tapices"));
@@ -62,7 +58,10 @@ public class PrincipalController {
         tablaOrdenes.setItems(ordenesVisibles);
 
         txtBuscar.textProperty().addListener((observable, textoAnterior, textoNuevo) -> aplicarFiltro());
+    }
 
+    public void setRepository(OrdenRepository repository) {
+        this.repository = repository;
         cargarOrdenes();
     }
 
