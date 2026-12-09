@@ -25,7 +25,10 @@ public class ContratanteDAO implements IContratanteDAO {
             stmt.setString(1, contratante.getCodigo());
             stmt.setString(2, contratante.getNombre());
             stmt.setString(3, contratante.getCorreo());
-            stmt.executeUpdate();
+            int filasAfectadas = stmt.executeUpdate();
+            if (filasAfectadas == 0) {
+                throw new RutaLimpiaException("No se pudo guardar el contratante " + contratante.getCodigo() + ".");
+            }
 
         } catch (SQLIntegrityConstraintViolationException e) {
             throw new EntidadDuplicadaException(
